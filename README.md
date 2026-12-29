@@ -104,6 +104,18 @@ A native plugin can also take over the whole wheel for a while, with tabs of its
 - `src/mod_wheel_keys.c`: a 64-bit DLL with VISE's `sdk/include`, named `mod-wheel.asi`.
 - `tests/luau/run.sh` runs the script against a stand-in for the game. It needs [luau](https://github.com/luau-lang/luau/releases). `tests/rig` and `tests/keys` do the same for the two plugins, under Wine.
 
+## Settings for mods by others
+
+The version is the one it is played with. Others may work too. Close the game before you change an `.ini`.
+
+| Mod | What happens | Settings |
+|---|---|---|
+| TAMED (0.7.44) | Its PETS tab stays, next to the MODS tab. | `wait_for_tamed_s=150` in `plugins\mods-tab.ini` (as it comes): the tab waits for TAMED at the start |
+| Homestead (0.5.3) | Edit home and Homestead in the wheel. | Homestead's menu key must be **H**, or change `keys` in the list |
+| Street Scene (1.3.0) | Its settings in the wheel. | Its key must be **Home** |
+| Bank Heist (1.1.0) | Its keys in the wheel. | Its key must be **F9** |
+| [OStimGTA](https://github.com/charleskleinman/OStimGTA) (5.8.0.1) | Its menu in the wheel. | `NUM*` for Immersive OStim. With the original OStimGTA, change it to `SEMICOLON`. In `OStimGTA.ini`: `gamepadMenuChord=LB+BACK`, so L1 + R1 stays free for the wheel |
+
 ## Works together with
 
 - **[Immersive Skate](https://github.com/MasterRoshiHehe/Immersive-Skate)**: The marker buttons and **Skateboard as weapon** are in the MODS tab. Optional.
