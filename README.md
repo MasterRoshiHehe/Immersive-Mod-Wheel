@@ -104,6 +104,26 @@ A native plugin can also take over the whole wheel for a while, with tabs of its
 - `src/mod_wheel_keys.c`: a 64-bit DLL with VISE's `sdk/include`, named `mod-wheel.asi`.
 - `tests/luau/run.sh` runs the script against a stand-in for the game. It needs [luau](https://github.com/luau-lang/luau/releases). `tests/rig` and `tests/keys` do the same for the two plugins, under Wine.
 
+## Works together with
+
+- **[Immersive Skate](https://github.com/MasterRoshiHehe/Immersive-Skate)**: The marker buttons and **Skateboard as weapon** are in the MODS tab. Optional.
+- **[Immersive OStim](https://github.com/MasterRoshiHehe/Immersive-OStimLeonida)**: OStim mode starts from the MODS tab, and the wheel then shows people, positions and clothes.
+
+## My other Leonida mods
+
+- [Immersive Bodies](https://github.com/MasterRoshiHehe/Immersive-Bodies): CBBE bodies with physics, soft breasts, muscles that grow and body presets
+- [Immersive Clothing](https://github.com/MasterRoshiHehe/Immersive-Clothing): keeps clothes out of her body and out of each other
+- [Open RaceMenu Port](https://github.com/MasterRoshiHehe/Open-RaceMenu-Port): a character editor and outfit menu
+- [More Outfit Slots](https://github.com/MasterRoshiHehe/More-Outfit-Slots): more places to save outfits, on the phone
+- [Immersive Keep Outfit](https://github.com/MasterRoshiHehe/Immersive-Keep-Outfit): she keeps her outfit after loading and after missions
+- [Immersive Hair Growth](https://github.com/MasterRoshiHehe/Immersive-Hair-Growth): hair that grows with time
+- [Immersive Gym Training](https://github.com/MasterRoshiHehe/Immersive-Gym-Training): each exercise trains its own muscles
+- [Immersive Needs](https://github.com/MasterRoshiHehe/Immersive-Needs): hunger and thirst
+- [Immersive Showers](https://github.com/MasterRoshiHehe/Immersive-Showers): a free camera in the shower, and a towel afterwards
+- [Immersive Shop Hours](https://github.com/MasterRoshiHehe/Immersive-Shop-Hours): shops close at night
+- [Immersive Skate](https://github.com/MasterRoshiHehe/Immersive-Skate): Skate 3 skateboarding, with the board as a weapon too
+- [Immersive OStim](https://github.com/MasterRoshiHehe/Immersive-OStimLeonida): OStimGTA with the game's own look and controls (adults only)
+
 ## Credits
 
 - **fxceless**: Lucia Emotes from [bbc-mods](https://github.com/fxceless/bbc-mods) (GPL-3.0). `mods-tab` is a changed version of it.
