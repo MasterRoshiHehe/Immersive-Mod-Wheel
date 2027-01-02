@@ -20,6 +20,7 @@ It comes with entries for these mods. You don't need any of them, so switch off 
 | Edit home / Homestead | Homestead | in a home you own / elsewhere on foot |
 | Street Scene settings | Street Scene | always |
 | Bank Heist keys | Bank Heist | on foot |
+| Skateboard | [Immersive Skate](https://github.com/MasterRoshiHehe/Immersive-Skate): draws or puts away the board | on foot |
 | OStimGTA menu | [Immersive OStim](https://github.com/MasterRoshiHehe/Immersive-OStimLeonida) | on foot |
 | Hunger & thirst gauges, Move pickup here, FPS readout, FPS menu | Faim et soif, Rampages, Dynamic FPS | off, you can switch them on |
 
@@ -30,7 +31,7 @@ It comes with entries for these mods. You don't need any of them, so switch off 
 | What | Version |
 |---|---|
 | Leonida, Xbox Series version, running on PC through a runtime | **1.0.2.1** |
-| [VISE](https://github.com/letilav0/VISE) | played on **1.2.1** |
+| [VISE](https://github.com/letilav0/VISE) | made for **1.2.6** (earlier versions played on 1.2.1) |
 | A controller | |
 
 It works beside TAMED and its PETS tab.
@@ -94,6 +95,7 @@ A native plugin can also take over the whole wheel for a while, with tabs of its
 
 ## Good to know
 
+- 0.3.1 is not confirmed in play.
 - **State:** the MODS tab, the PETS tab beside it and picking entries work in game. Native plugins adding their own entries is not confirmed yet.
 - It looks for fixed places in the game's code, for version 1.0.2.1 only. With another version the tab stays away.
 - `logs\mods-tab.log` says what the tab does, `vise.log` has lines with `mod_wheel:`.
@@ -114,7 +116,7 @@ The version is the one it is played with. Others may work too. Close the game be
 | Homestead (0.5.3) | Edit home and Homestead in the wheel. | Homestead's menu key must be **H**, or change `keys` in the list |
 | Street Scene (1.3.0) | Its settings in the wheel. | Its key must be **Home** |
 | Bank Heist (1.1.0) | Its keys in the wheel. | Its key must be **F9** |
-| [OStimGTA](https://github.com/charleskleinman/OStimGTA) (5.8.0.1) | Its menu in the wheel. | `NUM*` for Immersive OStim. With the original OStimGTA, change it to `SEMICOLON`. In `OStimGTA.ini`: `gamepadMenuChord=LB+BACK`, so L1 + R1 stays free for the wheel |
+| [OStimGTA](https://github.com/charleskleinman/OStimGTA) (6.0.1.2) | Its menu in the wheel. | `NUM*` for Immersive OStim. With the original OStimGTA, change it to `SEMICOLON`. In `OStimGTA.ini`: `gamepadMenuChord=LB+BACK`, so L1 + R1 stays free for the wheel |
 
 ## Works together with
 
