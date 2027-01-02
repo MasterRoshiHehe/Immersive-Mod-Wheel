@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- A Skateboard entry that draws or puts away the board of Immersive Skate.
+- Entries can send an event instead of pressing keys.
+- Not confirmed in play.
+
 ## 0.3.0
 
 First public version. It holds the tab 0.3.0, the list of entries 0.2.5 and the key helper 0.1.1.

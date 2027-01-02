@@ -1,5 +1,5 @@
 --!strict
--- Mod Wheel 0.2.5: mod actions that only have keyboard keys, as a MODS tab in GTA's own L1 wheel.
+-- Mod Wheel 0.3.1: mod actions that only have keyboard keys, as a MODS tab in GTA's own L1 wheel.
 --
 -- Hold L1, go to ITEMS, press R1 once more: the MODS tab (between ITEMS and PETS) shows what you
 -- can use where you are ("Edit home" only in or right next to a Homestead home you own,
@@ -47,6 +47,8 @@ local ACTIONS = {
 	-- Off: set on = true if you use this mod.
 	{ label = "Hunger & thirst gauges", mod = "Faim et soif", keys = { "END" }, when = "any", icon = "food", on = false },
 	{ label = "Bank Heist keys", mod = "Bank Heist", keys = { "F9" }, when = "foot", icon = "vault", on = true },
+	-- Sent to the skateboard weapon script, which does what its NUMPAD 7 does: gives and draws the board, pressed again takes it away.
+	{ label = "Skateboard", mod = "Skate", keys = {}, event = "skateboard.toggle", when = "foot", icon = "skateboard", on = true },
 	-- OStimGTA: a tap of Numpad * opens its menu in Immersive OStim. The original OStimGTA has it on SEMICOLON, the key right of L. In its menu and scenes the controller works directly.
 	{ label = "OStimGTA menu", mod = "OStimGTA", keys = { "NUM*" }, when = "foot", icon = "ostim", on = true },
 	-- Off: G is only for a pickup the game put out of reach during a rampage.
@@ -126,7 +128,7 @@ local function log(text: string)
 end
 
 -- Checked keys for each action, once; bad names are logged and the action dropped.
-type Action = { id: string, label: string, mod: string, vks: { number }, when: string, icon: string }
+type Action = { id: string, label: string, mod: string, vks: { number }, when: string, icon: string, event: string? }
 local actions: { Action } = {}
 do
 	local whens = { foot = true, home = true, away = true, vehicle = true, any = true }
@@ -134,7 +136,7 @@ do
 		local raw = a :: any
 		if raw.on ~= false then
 			local vks = {}
-			local ok = type(raw.keys) == "table" and #raw.keys >= 1 and #raw.keys <= 4
+			local ok = type(raw.keys) == "table" and (#raw.keys >= 1 or type(raw.event) == "string") and #raw.keys <= 4
 			if ok then
 				for _, k in ipairs(raw.keys) do
 					local code = VK[string.upper(tostring(k))]
@@ -153,6 +155,7 @@ do
 				table.insert(actions, {
 					id = id, label = tostring(raw.label), mod = tostring(raw.mod or ""), vks = vks, when = when,
 					icon = if type(raw.icon) == "string" then raw.icon else "",
+					event = if type(raw.event) == "string" then raw.event else nil,
 				})
 			end
 		end
@@ -267,6 +270,11 @@ local function close()
 end
 
 local function use(a: Action)
+	if a.event ~= nil then
+		vise.events.emit(a.event :: string, {})
+		log(string.format("use '%s' (%s), event %s", a.label, a.mod, a.event :: string))
+		return
+	end
 	vise.events.emit("mod_wheel.press", { vk = a.vks, hold = SETTINGS.hold_ms })
 	log(string.format("use '%s' (%s), %d key(s)%s", a.label, a.mod, #a.vks,
 		if helper_seen then "" else "; mod-wheel.asi has not answered yet"))
@@ -602,5 +610,5 @@ vise.on_unload(function()
 	open = false
 end)
 
-log(string.format("0.2.5 loaded: %d action(s) on; MODS tab in the L1 wheel%s", #actions,
+log(string.format("0.3.1 loaded: %d action(s) on; MODS tab in the L1 wheel%s", #actions,
 	if SETTINGS.overlay_wheel then "; old wheel on L1 + " .. SETTINGS.open_button else ""))
